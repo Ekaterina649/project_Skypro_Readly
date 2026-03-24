@@ -1,3 +1,4 @@
+from django.contrib.auth import logout
 from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
 from django.views import View
@@ -25,18 +26,10 @@ class RegisterView(CreateView):
     form_class = UserRegistrationForm
 
     def form_valid(self, form):
-        user = form.save(commit=False)  # не сохраняем сразу
-        user.is_active = False          # пока не подтвердил номер
-        user.save()
-
+        user = form.save()  # уже сохраняет с is_active=False
         self.request.session["phone_number"] = user.phone_number
-
-        create_verification_code(user)  # генерируем код и отправляем SMS
-
-        messages.success(
-            self.request,
-            "Код подтверждения отправлен на ваш телефон."
-        )
+        create_verification_code(user)
+        messages.success(self.request, "Код подтверждения отправлен на ваш телефон.")
         return redirect("users:verify")
 
 class VerifyView(View):

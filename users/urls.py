@@ -12,7 +12,7 @@ urlpatterns = [
     path("login/", LoginView.as_view(template_name="users/login.html"), name="login"),
     path("verify/", VerifyView.as_view(), name="verify"),
     path("register/", RegisterView.as_view(), name="register"),
-    path("logout/", LogoutView.as_view(next_page="users:login"), name="logout"),
+    path("logout/", LogoutView.as_view(next_page="/users/login/"), name="logout"),
     path("api/token/", TokenObtainPairView.as_view(), name="token_obtain_pair"),
     path("api/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
     path("api/profile/", ProfileAPIView.as_view(), name="api_profile"),
