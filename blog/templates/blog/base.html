@@ -17,7 +17,9 @@
                 <ul class="navbar-nav ms-auto">
                     {% if user.is_authenticated %}
                         <li class="nav-item">
-                            <span class="nav-link text-light">{{ user.phone_number }}</span>
+                            <span class="nav-link text-light">
+                                {% if user.email %}{{ user.email }}{% else %}{{ user.phone_number }}{% endif %}
+                            </span>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="{% url 'users:logout' %}">Выйти</a>
