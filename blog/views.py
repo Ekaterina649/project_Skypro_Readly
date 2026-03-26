@@ -1,6 +1,9 @@
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import render
+from django.urls import reverse, reverse_lazy
 from django.views import generic
 
+from blog.forms import ArticleForm
 from blog.models import Article
 
 
@@ -28,3 +31,30 @@ class ArticleDetailView(generic.DetailView):
                 or (user.is_authenticated and hasattr(user, "subscription"))
         )
         return context
+
+
+class ArticleCreateView(LoginRequiredMixin, generic.CreateView):
+    model = Article
+    template_name = "blog/article_create.html"
+    context_object_name = "article"
+    form_class = ArticleForm
+    success_url = reverse_lazy("blog:article_list")
+
+    def form_valid(self, form):
+        form.instance.author = self.request.user
+        return super().form_valid(form)
+
+
+class ArticleUpdateView(LoginRequiredMixin, generic.UpdateView):
+    model = Article
+    template_name = 'blog/article_update.html'
+    form_class = ArticleForm
+
+    def get_success_url(self):
+        return reverse("blog:article_detail", kwargs={"slug": self.object.slug})
+
+
+class ArticleDeleteView(LoginRequiredMixin,generic.DeleteView):
+    model = Article
+    template_name = 'blog/post_confirm_delete.html'
+    success_url = reverse_lazy('blog:article_list')
