@@ -1,5 +1,6 @@
 from django.db import models
 from django.conf import settings
+from slugify import slugify
 
 
 class Tag(models.Model):
@@ -53,6 +54,11 @@ class Article(models.Model):
     is_published = models.BooleanField(default=False, verbose_name="Опубликована")
     views_count = models.PositiveIntegerField(default=0, verbose_name="Просмотры")
 
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.title)
+        super().save(*args, **kwargs)
+
     def __str__(self):
         return self.title
 
@@ -60,3 +66,4 @@ class Article(models.Model):
         verbose_name = "Статья"
         verbose_name_plural = "Статьи"
         ordering = ["-created_at"]
+
