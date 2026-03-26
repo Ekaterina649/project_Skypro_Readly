@@ -22,15 +22,38 @@ class ArticleDetailView(generic.DetailView):
     slug_url_kwarg = "slug"
 
     def get_context_data(self, **kwargs):
-        context = super(ArticleDetailView, self).get_context_data(**kwargs)
+        context = super().get_context_data(**kwargs)
+
         user = self.request.user
         article = self.object
 
-        context["has_access"] = (
-                not article.is_paid  # бесплатная — всем доступна
-                or (user.is_authenticated and hasattr(user, "subscription"))
-        )
+        has_access = False
+
+        # бесплатная статья — доступ всем
+        if not article.is_paid:
+            has_access = True
+
+        # если пользователь авторизован
+        elif user.is_authenticated:
+            # автор всегда имеет доступ
+            if article.author == user:
+                has_access = True
+
+            # если есть активная подписка
+            elif hasattr(user, "subscription") and user.subscription.is_active:
+                has_access = True
+
+        context["has_access"] = has_access
         return context
+
+    def get_object(self, queryset=None):
+        obj = super().get_object(queryset)
+
+        if self.request.user != obj.author:
+            obj.views_count += 1
+            obj.save(update_fields=["views_count"])
+
+        return obj
 
 
 class ArticleCreateView(LoginRequiredMixin, generic.CreateView):

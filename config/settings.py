@@ -2,6 +2,7 @@ import os
 from datetime import timedelta
 from pathlib import Path
 
+from django.urls import reverse_lazy
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -12,9 +13,11 @@ HTMLWEB_API_KEY = os.getenv("HTMLWEB_API_KEY")
 
 SECRET_KEY = os.getenv("SECRET_KEY")
 
-DEBUG = os.getenv("DEBUG")
+DEBUG = os.getenv("DEBUG") == "True"
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
+
+LOGIN_REDIRECT_URL = reverse_lazy("blog:article_list")
 
 
 INSTALLED_APPS = [
