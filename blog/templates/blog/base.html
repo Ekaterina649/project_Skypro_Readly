@@ -22,7 +22,12 @@
                             </span>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'users:logout' %}">Выйти</a>
+                           <form method="post" action="{% url 'users:logout' %}">
+                               {% csrf_token %}
+                                    <button type="submit" class="btn btn-outline-danger">
+                                        Выйти
+                                    </button>
+                           </form>
                         </li>
                     {% else %}
                         <li class="nav-item">
