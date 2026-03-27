@@ -1,0 +1,26 @@
+{% extends "blog/base.html" %}
+{% block title %}Оплата отменена — Readly{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-lg-6">
+        <div class="card border-danger shadow-sm">
+            <div class="card-body text-center p-5">
+                <div class="display-1 mb-3">😔</div>
+                <h2 class="fw-bold text-danger mb-3">Оплата отменена</h2>
+                <p class="text-muted mb-4">
+                    Вы отменили оплату. Подписка не была активирована.
+                </p>
+                <div class="d-flex gap-2 justify-content-center">
+                    <a href="{% url 'payments:checkout' %}" class="btn btn-primary">
+                        Попробовать снова
+                    </a>
+                    <a href="{% url 'blog:article_list' %}" class="btn btn-outline-secondary">
+                        Вернуться к статьям
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
