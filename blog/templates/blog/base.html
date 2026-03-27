@@ -25,7 +25,7 @@
                             <a class="nav-link" href="{% url 'users:profile' %}">Профиль</a>
                         </li>
                         <li class="nav-item">                          {# ← добавь #}
-                            <a class="nav-link" href="#">Мои статьи</a>
+                            <a class="nav-link" href="{% url 'blog:my_article_list' %}">Мои статьи</a>
                         </li>
                         <li class="nav-item">
                             <form method="post" action="{% url 'users:logout' %}">

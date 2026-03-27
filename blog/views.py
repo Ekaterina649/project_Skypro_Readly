@@ -81,3 +81,11 @@ class ArticleDeleteView(LoginRequiredMixin,generic.DeleteView):
     model = Article
     template_name = 'blog/post_confirm_delete.html'
     success_url = reverse_lazy('blog:article_list')
+
+class MyArticlesView(LoginRequiredMixin,generic.ListView):
+    model = Article
+    template_name = "blog/my_article_list.html"
+    context_object_name = "my_article_list"
+
+    def get_queryset(self):
+        return Article.objects.filter(author=self.request.user)

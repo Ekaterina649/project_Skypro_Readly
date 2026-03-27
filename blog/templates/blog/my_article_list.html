@@ -1,0 +1,96 @@
+{% extends "blog/base.html" %}
+{% block title %}Мои статьи — Readly{% endblock %}
+
+{% block content %}
+<div class="row">
+
+    <!-- Заголовок -->
+    <div class="col-12 mb-4 d-flex justify-content-between align-items-center">
+        <div>
+            <h1 class="fw-bold">Мои статьи</h1>
+            <p class="text-muted mb-0">Все ваши статьи. Включая неопубликованные</p>
+        </div>
+
+        <a href="{% url 'blog:article_create' %}" class="btn btn-outline-primary">
+            + Новая статья
+        </a>
+    </div>
+
+    {% for article in my_article_list %}
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100 shadow-sm">
+
+            <!-- Картинка -->
+            {% if article.preview_image %}
+                <img src="{{ article.preview_image.url }}" 
+                     class="card-img-top" 
+                     style="height: 200px; object-fit: cover;">
+            {% endif %}
+
+            <div class="card-body">
+
+                <!-- Статусы -->
+                <div class="mb-2">
+                    {% if article.is_paid %}
+                        <span class="badge bg-warning text-dark">Платная</span>
+                    {% else %}
+                        <span class="badge bg-success">Бесплатная</span>
+                    {% endif %}
+
+                    {% if not article.is_published %}
+                        <span class="badge bg-secondary">Черновик</span>
+                    {% else %}
+                        <span class="badge bg-primary">Опубликована</span>
+                    {% endif %}
+                </div>
+
+                <!-- Заголовок -->
+                <h5 class="card-title">{{ article.title }}</h5>
+
+                <!-- Превью -->
+                <p class="card-text text-muted">
+                    {{ article.preview_text|truncatewords:15 }}
+                </p>
+
+                <!-- Просмотры -->
+                <small class="text-muted">
+                    👁 {{ article.views_count }} просмотров
+                </small>
+
+            </div>
+
+            <!-- Футер -->
+            <div class="card-footer d-flex justify-content-between align-items-center">
+                <small class="text-muted">
+                    {{ article.created_at|date:"d.m.Y" }}
+                </small>
+
+                <div class="d-flex gap-1">
+                    <a href="{% url 'blog:article_detail' article.slug %}" 
+                       class="btn btn-sm btn-outline-primary">
+                        Открыть
+                    </a>
+
+                    <a href="{% url 'blog:article_update' article.slug %}" 
+                       class="btn btn-sm btn-outline-secondary">
+                        Обновить
+                    </a>
+
+                    <a href="{% url 'blog:article_delete' article.slug %}" 
+                       class="btn btn-sm btn-outline-danger">
+                        Удалить
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    {% empty %}
+        <div class="col-12 text-center mt-5">
+            <h5 class="text-muted">У вас пока нет статей</h5>
+        </div>
+    {% endfor %}
+
+</div>
+{% endblock %}
