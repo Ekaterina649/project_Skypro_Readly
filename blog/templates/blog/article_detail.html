@@ -72,7 +72,9 @@
                         Оформите подписку чтобы читать все платные статьи
                     </p>
                     {% if user.is_authenticated %}
-                       <a href="#" class="btn btn-outline-primary">Оформить подписку</a>
+                      <a href="{% url 'payments:checkout' %}" class="btn btn-warning">
+                            Оформить подписку
+                      </a>
                     {% else %}
                         <a href="{% url 'users:login' %}" class="btn btn-primary me-2">Войти</a>
                         <a href="{% url 'users:register' %}" class="btn btn-outline-primary">Зарегистрироваться</a>

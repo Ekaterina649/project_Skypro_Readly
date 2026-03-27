@@ -1,6 +1,7 @@
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import render, redirect
 from django.views import View
-from django.views.generic import CreateView
+from django.views.generic import CreateView, TemplateView
 
 from users.forms import UserRegistrationForm
 from users.models import User
@@ -58,3 +59,17 @@ class VerifyView(View):
         else:
             messages.error(request, message)
             return render(request, self.template_name)
+
+
+class ProfileView(LoginRequiredMixin,TemplateView):
+    template_name = "users/profile.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        user = self.request.user
+
+        # Получаем подписку если есть
+        subscription = getattr(user, "subscription", None)
+
+        context["subscription"] = subscription
+        return context
