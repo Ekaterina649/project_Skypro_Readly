@@ -4,10 +4,15 @@ from unittest.mock import patch
 from users.models import User
 from payments.models import Payment, Subscription
 
+
 class PaymentsTestCase(TestCase):
     def setUp(self):
-        self.user1 = User.objects.create_user(phone_number="+79990000001", password="password1")
-        self.user2 = User.objects.create_user(phone_number="+79990000002", password="password2")
+        self.user1 = User.objects.create_user(
+            phone_number="+79990000001", password="password1"
+        )
+        self.user2 = User.objects.create_user(
+            phone_number="+79990000002", password="password2"
+        )
         self.subscription = Subscription.objects.create(user=self.user2, is_active=True)
         self.client = Client()
 
@@ -17,7 +22,9 @@ class PaymentsTestCase(TestCase):
         self.client.login(phone_number="+79990000002", password="password2")
         url = reverse("payments:checkout")
         response = self.client.get(url)
-        self.assertRedirects(response, reverse("blog:article_list"), fetch_redirect_response=False)
+        self.assertRedirects(
+            response, reverse("blog:article_list"), fetch_redirect_response=False
+        )
 
     @patch("payments.views.create_payment_session")
     def test_checkout_creates_payment(self, mock_create_session):
