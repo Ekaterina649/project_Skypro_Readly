@@ -3,8 +3,8 @@ from django.shortcuts import render
 from django.urls import reverse, reverse_lazy
 from django.views import generic
 
-from blog.forms import ArticleForm
-from blog.models import Article
+from blog.forms import ArticleForm, TagForm
+from blog.models import Article, Tag
 
 
 class ArticleListView(generic.ListView):
@@ -89,3 +89,9 @@ class MyArticlesView(LoginRequiredMixin,generic.ListView):
 
     def get_queryset(self):
         return Article.objects.filter(author=self.request.user)
+
+class TagCreateView(LoginRequiredMixin, generic.CreateView):
+    model = Tag
+    form_class = TagForm
+    template_name = "blog/tag_create.html"
+    success_url = reverse_lazy("blog:article_list")
