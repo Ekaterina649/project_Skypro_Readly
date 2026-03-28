@@ -7,7 +7,9 @@ class ProfileAPIView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        return Response({
-            "phone_number": request.user.phone_number,
-            "email": request.user.email,
-        })
+        return Response(
+            {
+                "phone_number": request.user.phone_number,
+                "email": request.user.email,
+            }
+        )

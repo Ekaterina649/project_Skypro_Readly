@@ -14,10 +14,9 @@ urlpatterns = [
     path(
         "login/",
         LoginView.as_view(
-            template_name="users/login.html",
-            authentication_form=UserLoginForm
+            template_name="users/login.html", authentication_form=UserLoginForm
         ),
-        name="login"
+        name="login",
     ),
     path("verify/", VerifyView.as_view(), name="verify"),
     path("register/", RegisterView.as_view(), name="register"),
@@ -26,4 +25,4 @@ urlpatterns = [
     path("api/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
     path("api/profile/", ProfileAPIView.as_view(), name="api_profile"),
     path("profile/", ProfileView.as_view(), name="profile"),
-    ]
+]

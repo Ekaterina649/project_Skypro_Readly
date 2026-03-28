@@ -37,7 +37,7 @@ def create_verification_code(user):
         defaults={
             "code": code,
             "expired_at": timezone.now() + timedelta(minutes=10),  # код живёт 10 минут
-        }
+        },
     )
 
     send_sms(user.phone_number, code)

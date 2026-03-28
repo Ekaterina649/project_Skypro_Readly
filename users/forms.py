@@ -22,12 +22,17 @@ class UserRegistrationForm(UserCreationForm):
             user.save()
         return user
 
+
 class UserLoginForm(AuthenticationForm):
-        username = forms.CharField(
-            label="Номер телефона",
-            widget=forms.TextInput(attrs={"class": "form-control", "placeholder": "+79991234567"})
-        )
-        password = forms.CharField(
-            label="Пароль",
-            widget=forms.PasswordInput(attrs={"class": "form-control", "placeholder": "Введите пароль"})
-        )
+    username = forms.CharField(
+        label="Номер телефона",
+        widget=forms.TextInput(
+            attrs={"class": "form-control", "placeholder": "+79991234567"}
+        ),
+    )
+    password = forms.CharField(
+        label="Пароль",
+        widget=forms.PasswordInput(
+            attrs={"class": "form-control", "placeholder": "Введите пароль"}
+        ),
+    )

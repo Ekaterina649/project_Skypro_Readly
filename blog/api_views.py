@@ -1,19 +1,26 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
+from rest_framework import generics, permissions
 from blog.models import Article
+from blog.serializers import ArticleSerializer
+
 
 class MyArticlesAPIView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
         articles = Article.objects.filter(author=request.user)
-        data = [{"title": a.title, "slug": a.slug, "is_published": a.is_published, "is_paid": a.is_paid} for a in articles]
+        data = [
+            {
+                "title": a.title,
+                "slug": a.slug,
+                "is_published": a.is_published,
+                "is_paid": a.is_paid,
+            }
+            for a in articles
+        ]
         return Response(data)
-
-from rest_framework import generics, permissions
-from blog.models import Article
-from blog.serializers import ArticleSerializer
 
 
 class ArticleListCreateAPIView(generics.ListCreateAPIView):
@@ -27,7 +34,6 @@ class ArticleListCreateAPIView(generics.ListCreateAPIView):
 
     def perform_create(self, serializer):
         serializer.save(author=self.request.user)
-
 
 
 class ArticleRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):

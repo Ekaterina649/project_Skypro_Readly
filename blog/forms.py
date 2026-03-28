@@ -7,32 +7,28 @@ class ArticleForm(forms.ModelForm):
     tags = forms.ModelMultipleChoiceField(
         queryset=Tag.objects.all(),
         required=False,
-        widget=forms.SelectMultiple(attrs={
-            "class": "form-select",
-            "size": "5"
-        }),
-        label="Выбрать теги"
+        widget=forms.SelectMultiple(attrs={"class": "form-select", "size": "5"}),
+        label="Выбрать теги",
     )
 
     tags_input = forms.CharField(
         required=False,
-        widget=forms.TextInput(attrs={
-            "class": "form-control",
-            "placeholder": "python, django, api"
-        }),
-        label="Или создать новые теги"
+        widget=forms.TextInput(
+            attrs={"class": "form-control", "placeholder": "python, django, api"}
+        ),
+        label="Или создать новые теги",
     )
 
     class Meta:
         model = Article
         fields = [
-            'title',
-            'preview_text',
-            'preview_image',
-            'full_text',
-            'is_paid',
-            'tags',
-            'is_published'
+            "title",
+            "preview_text",
+            "preview_image",
+            "full_text",
+            "is_paid",
+            "tags",
+            "is_published",
         ]
 
     def save(self, commit=True):
@@ -57,8 +53,7 @@ class ArticleForm(forms.ModelForm):
                     continue
 
                 tag, _ = Tag.objects.get_or_create(
-                    name=tag_name,
-                    defaults={"slug": slugify(tag_name)}
+                    name=tag_name, defaults={"slug": slugify(tag_name)}
                 )
                 article.tags.add(tag)
 
@@ -68,8 +63,9 @@ class ArticleForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
 
         for field in self.fields.values():
-            if not isinstance(field.widget, forms.CheckboxInput) and not isinstance(field.widget,
-                                                                                    forms.CheckboxSelectMultiple):
+            if not isinstance(field.widget, forms.CheckboxInput) and not isinstance(
+                field.widget, forms.CheckboxSelectMultiple
+            ):
                 field.widget.attrs["class"] = "form-control"
 
         # при редактировании показываем текущие теги

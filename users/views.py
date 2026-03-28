@@ -10,7 +10,6 @@ from django.contrib import messages
 from users.services import create_verification_code, verify_code
 
 
-
 from rest_framework_simplejwt.views import TokenObtainPairView
 from .serializers import PhoneTokenObtainPairSerializer
 
@@ -29,6 +28,7 @@ class RegisterView(CreateView):
         create_verification_code(user)
         messages.success(self.request, "Код подтверждения отправлен на ваш телефон.")
         return redirect("users:verify")
+
 
 class VerifyView(View):
     template_name = "users/verify.html"
@@ -61,7 +61,7 @@ class VerifyView(View):
             return render(request, self.template_name)
 
 
-class ProfileView(LoginRequiredMixin,TemplateView):
+class ProfileView(LoginRequiredMixin, TemplateView):
     template_name = "users/profile.html"
 
     def get_context_data(self, **kwargs):

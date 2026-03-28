@@ -18,7 +18,9 @@ def create_stripe_price(product_id: str, amount: int) -> stripe.Price:
     )
 
 
-def create_stripe_session(price_id: str, success_url: str, cancel_url: str) -> stripe.checkout.Session:
+def create_stripe_session(
+    price_id: str, success_url: str, cancel_url: str
+) -> stripe.checkout.Session:
     """Создаёт сессию оплаты и возвращает ссылку на оплату."""
     return stripe.checkout.Session.create(
         payment_method_types=["card"],

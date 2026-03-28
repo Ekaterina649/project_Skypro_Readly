@@ -1,9 +1,3 @@
-from django.shortcuts import render
-
-# Create your views here.
-
-# payments/views.py
-
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import render, redirect
 from django.views import View
@@ -18,12 +12,19 @@ class CheckoutView(LoginRequiredMixin, View):
 
     def get(self, request):
         # Проверяем — вдруг подписка уже есть
-        if hasattr(request.user, "subscription") and request.user.subscription.is_active:
+        if (
+            hasattr(request.user, "subscription")
+            and request.user.subscription.is_active
+        ):
             return redirect("blog:article_list")
 
-        return render(request, "payments/checkout.html", {
-            "price": settings.SUBSCRIPTION_PRICE,
-        })
+        return render(
+            request,
+            "payments/checkout.html",
+            {
+                "price": settings.SUBSCRIPTION_PRICE,
+            },
+        )
 
     def post(self, request):
         amount = int(settings.SUBSCRIPTION_PRICE)
@@ -68,12 +69,13 @@ class SuccessView(View):
 
             # Активируем подписку
             from django.utils import timezone
+
             Subscription.objects.update_or_create(
                 user=request.user,
                 defaults={
                     "is_active": True,
                     "activated_at": timezone.now(),
-                }
+                },
             )
 
         return render(request, "payments/success.html")

@@ -1,8 +1,19 @@
 from django.urls import path
 
-from blog.api_views import MyArticlesAPIView, ArticleListCreateAPIView, ArticleRetrieveUpdateDestroyAPIView
-from blog.views import ArticleListView, ArticleDetailView, ArticleUpdateView, ArticleDeleteView, ArticleCreateView, \
-    MyArticlesView, TagCreateView
+from blog.api_views import (
+    MyArticlesAPIView,
+    ArticleListCreateAPIView,
+    ArticleRetrieveUpdateDestroyAPIView,
+)
+from blog.views import (
+    ArticleListView,
+    ArticleDetailView,
+    ArticleUpdateView,
+    ArticleDeleteView,
+    ArticleCreateView,
+    MyArticlesView,
+    TagCreateView,
+)
 
 app_name = "blog"
 

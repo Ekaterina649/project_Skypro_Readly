@@ -9,10 +9,12 @@ from blog.models import Article, Tag
 
 class ArticleListView(generic.ListView):
     """Cписок всех опубликованных статей"""
+
     model = Article
     template_name = "blog/article_list.html"
     context_object_name = "article_list"
     queryset = Article.objects.filter(is_published=True)
+
 
 class ArticleDetailView(generic.DetailView):
     model = Article
@@ -70,25 +72,27 @@ class ArticleCreateView(LoginRequiredMixin, generic.CreateView):
 
 class ArticleUpdateView(LoginRequiredMixin, generic.UpdateView):
     model = Article
-    template_name = 'blog/article_update.html'
+    template_name = "blog/article_update.html"
     form_class = ArticleForm
 
     def get_success_url(self):
         return reverse("blog:article_detail", kwargs={"slug": self.object.slug})
 
 
-class ArticleDeleteView(LoginRequiredMixin,generic.DeleteView):
+class ArticleDeleteView(LoginRequiredMixin, generic.DeleteView):
     model = Article
-    template_name = 'blog/post_confirm_delete.html'
-    success_url = reverse_lazy('blog:article_list')
+    template_name = "blog/post_confirm_delete.html"
+    success_url = reverse_lazy("blog:article_list")
 
-class MyArticlesView(LoginRequiredMixin,generic.ListView):
+
+class MyArticlesView(LoginRequiredMixin, generic.ListView):
     model = Article
     template_name = "blog/my_article_list.html"
     context_object_name = "my_article_list"
 
     def get_queryset(self):
         return Article.objects.filter(author=self.request.user)
+
 
 class TagCreateView(LoginRequiredMixin, generic.CreateView):
     model = Tag
