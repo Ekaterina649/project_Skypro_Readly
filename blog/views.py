@@ -1,7 +1,7 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.shortcuts import render
 from django.urls import reverse, reverse_lazy
 from django.views import generic
+from rest_framework.exceptions import PermissionDenied
 
 from blog.forms import ArticleForm, TagForm
 from blog.models import Article, Tag
@@ -75,6 +75,12 @@ class ArticleUpdateView(LoginRequiredMixin, generic.UpdateView):
     template_name = "blog/article_update.html"
     form_class = ArticleForm
 
+    def dispatch(self, request, *args, **kwargs):
+        obj = self.get_object()
+        if obj.author != request.user:
+            raise PermissionDenied("Вы не автор статьи")
+        return super().dispatch(request, *args, **kwargs)
+
     def get_success_url(self):
         return reverse("blog:article_detail", kwargs={"slug": self.object.slug})
 
@@ -83,6 +89,12 @@ class ArticleDeleteView(LoginRequiredMixin, generic.DeleteView):
     model = Article
     template_name = "blog/post_confirm_delete.html"
     success_url = reverse_lazy("blog:article_list")
+
+    def dispatch(self, request, *args, **kwargs):
+        obj = self.get_object()
+        if obj.author != request.user:
+            raise PermissionDenied("Вы не автор статьи")
+        return super().dispatch(request, *args, **kwargs)
 
 
 class MyArticlesView(LoginRequiredMixin, generic.ListView):
