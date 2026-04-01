@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 from django.test import TestCase, Client
 from django.urls import reverse
 from rest_framework.test import APIClient
@@ -18,8 +20,11 @@ class UsersTestCase(TestCase):
         """После создания пользователя он находится в неактивном состоянии"""
         self.assertFalse(self.user.is_active)
 
-    def test_verification_code_flow(self):
+    @patch("users.services.send_sms")
+    def test_verification_code_flow(self, mock_sms):
         """Проверка полного процесса верификации кода"""
+
+        mock_sms.return_value = True
         create_verification_code(
             self.user
         )  # Вызываем функцию создания кода для пользователя
