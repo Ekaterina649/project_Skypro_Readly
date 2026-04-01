@@ -43,7 +43,14 @@
                         {% endfor %}
                     </div>
                 {% endif %}
-                <span>Автор: {{ article.author }}</span>
+                <span>
+                    Автор:
+                    {% if article.author.email %}
+                        {{ article.author.email }}
+                    {% else %}
+                        {{ article.author.phone_number }}
+                    {% endif %}
+                </span>
             </div>
 
             <div class="card-footer d-flex justify-content-between align-items-center">

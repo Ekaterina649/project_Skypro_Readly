@@ -57,18 +57,17 @@ cp .env.example .env
 Заполните `.env`:
 
 ```env
-SECRET_KEY=ваш-секретный-ключ
+SECRET_KEY=
+
 DEBUG=True
-ALLOWED_HOSTS=localhost 127.0.0.1
 
-POSTGRES_DB=readly_db
-POSTGRES_USER=postgres
-POSTGRES_PASSWORD=ваш-пароль
-HOST=db
-PORT=5432
-
-STRIPE_SECRET_KEY=sk_test_...
-HTMLWEB_API_KEY=ваш-ключ
+POSTGRES_USER=
+POSTGRES_PASSWORD=
+POSTGRES_DB=
+DB_HOST=
+DB_PORT=
+STRIPE_SECRET_KEY=
+HTMLWEB_API_KEY=
 ```
 
 #### 3. Запустить
