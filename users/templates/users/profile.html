@@ -1,0 +1,63 @@
+{% extends "blog/base.html" %}
+{% block title %}Профиль — Readly{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-lg-6">
+
+        <!-- Данные пользователя -->
+        <div class="card shadow-sm mb-4" style="border-radius: 12px; border: none;">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4" style="color: #1a73e8;">Личные данные</h5>
+
+                <div class="mb-3">
+                    <label class="text-muted small">Номер телефона</label>
+                    <div class="fw-semibold">{{ user.phone_number }}</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="text-muted small">Email</label>
+                    <div class="fw-semibold">{{ user.email|default:"не указан" }}</div>
+                </div>
+
+                <div class="mb-1">
+                    <label class="text-muted small">Дата регистрации</label>
+                    <div class="fw-semibold">{{ user.date_joined|date:"d.m.Y" }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Подписка -->
+        <div class="card shadow-sm mb-4" style="border-radius: 12px; border: none;">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4" style="color: #1a73e8;">Подписка</h5>
+
+                {% if subscription and subscription.is_active %}
+                    <div class="d-flex align-items-center mb-3">
+                        <span class="badge bg-success px-3 py-2" style="font-size: 0.9rem; border-radius: 8px;">
+                            Активна
+                        </span>
+                    </div>
+                    <div>
+                        <label class="text-muted small">Дата оплаты</label>
+                        <div class="fw-semibold">{{ subscription.activated_at|date:"d.m.Y H:i" }}</div>
+                    </div>
+                {% else %}
+                    <div class="d-flex align-items-center mb-3">
+                        <span class="badge bg-warning text-dark px-3 py-2" style="font-size: 0.9rem; border-radius: 8px;">
+                            Не оформлена
+                        </span>
+                    </div>
+                    <p class="text-muted small mb-3">
+                        Оформите подписку чтобы читать все платные статьи
+                    </p>
+                    <a href="{% url 'payments:checkout' %}" class="btn btn-primary w-100" style="border-radius: 8px;">
+                        Оформить подписку
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

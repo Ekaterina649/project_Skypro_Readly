@@ -1,0 +1,94 @@
+<style>
+.article-content {
+    text-align: justify;
+}
+</style>
+
+{% extends "blog/base.html" %}
+{% block title %}{{ article.title }} — Readly{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+
+        <!-- Заголовок -->
+        <div class="mb-4">
+            {% if article.is_paid %}
+                <span class="badge bg-warning text-dark mb-2">Платная</span>
+            {% else %}
+                <span class="badge bg-success mb-2">Бесплатная</span>
+            {% endif %}
+
+            <h1 class="fw-bold">{{ article.title }}</h1>
+
+            <div class="text-muted small mb-3">
+                <span>{{ article.author }}</span> ·
+                <span>{{ article.created_at|date:"d.m.Y" }}</span> ·
+                <span>👁 {{ article.views_count }}</span>
+            </div>
+
+            {% if user == article.author %}
+               <div class="mb-3 d-flex justify-content-end gap-2">
+                    <a href="{% url 'blog:article_update' article.slug %}" class="btn btn-outline-primary btn-sm">
+                        Редактировать
+                    </a>
+                    <a href="{% url 'blog:article_delete' article.slug %}" class="btn btn-outline-danger btn-sm">
+                        Удалить
+                    </a>
+                </div>
+            {% endif %}
+
+            <!-- Теги -->
+            {% if article.tags.all %}
+                <div class="mb-3">
+                    {% for tag in article.tags.all %}
+                        <span class="badge bg-secondary">{{ tag.name }}</span>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Превью картинка -->
+        {% if article.preview_image %}
+            <img src="{{ article.preview_image.url }}" class="img-fluid rounded mb-4" alt="{{ article.title }}">
+        {% endif %}
+
+        <!-- Контент -->
+        {% if has_access %}
+            <!-- Полный текст — для подписчиков и бесплатных статей -->
+            <div class="article-content">
+                {{ article.full_text|linebreaks }}
+            </div>
+        {% else %}
+            <!-- Превью — для незарегистрированных или без подписки -->
+            <div class="article-content text-muted">
+                {{ article.preview_text|linebreaks }}
+            </div>
+
+            <div class="card border-warning mt-4">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Это платная статья</h5>
+                    <p class="card-text text-muted">
+                        Оформите подписку чтобы читать все платные статьи
+                    </p>
+                    {% if user.is_authenticated %}
+                      <a href="{% url 'payments:checkout' %}" class="btn btn-warning">
+                            Оформить подписку
+                      </a>
+                    {% else %}
+                        <a href="{% url 'users:login' %}" class="btn btn-primary me-2">Войти</a>
+                        <a href="{% url 'users:register' %}" class="btn btn-outline-primary">Зарегистрироваться</a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="mt-4">
+            <a href="{% url 'blog:article_list' %}" class="btn btn-outline-secondary">
+                Назад к статьям
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
