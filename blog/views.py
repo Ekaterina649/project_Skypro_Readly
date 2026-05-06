@@ -15,6 +15,26 @@ class ArticleListView(generic.ListView):
     context_object_name = "article_list"
     queryset = Article.objects.filter(is_published=True)
 
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        search_query = self.request.GET.get("q", "").strip()
+        if search_query:
+            queryset = queryset.filter(title__icontains=search_query)
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["search_query"] = self.request.GET.get("q", "").strip()
+        return context
+
+
+class ServicesView(generic.TemplateView):
+    template_name = "blog/services.html"
+
+
+class ContactsView(generic.TemplateView):
+    template_name = "blog/contacts.html"
+
 
 class ArticleDetailView(generic.DetailView):
     model = Article

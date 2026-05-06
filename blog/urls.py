@@ -13,6 +13,8 @@ from blog.views import (
     ArticleCreateView,
     MyArticlesView,
     TagCreateView,
+    ServicesView,
+    ContactsView,
 )
 
 app_name = "blog"
@@ -21,6 +23,8 @@ urlpatterns = [
     path("api/my-articles/", MyArticlesAPIView.as_view(), name="my_articles_api"),
     path("create/", ArticleCreateView.as_view(), name="article_create"),
     path("", ArticleListView.as_view(), name="article_list"),
+    path("services/", ServicesView.as_view(), name="services"),
+    path("contacts/", ContactsView.as_view(), name="contacts"),
     path("my_article_list/", MyArticlesView.as_view(), name="my_article_list"),
     path("tags/create/", TagCreateView.as_view(), name="tag_create"),
     path("<slug:slug>/", ArticleDetailView.as_view(), name="article_detail"),

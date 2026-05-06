@@ -18,12 +18,18 @@
     </div>
 
     <div class="col-12 mb-4">
-        <form class="search-ui-form" role="search">
+        <form class="search-ui-form" role="search" method="get" action="{% url 'blog:article_list' %}">
             <label for="site-search" class="search-label">
                 <img src="{% static 'blog/icons/search.svg' %}" alt="Иконка поиска" class="form-icon">
                 Поиск по сайту
             </label>
-            <input id="site-search" type="text" class="form-control" placeholder="Введите ключевое слово">
+            <div class="search-controls">
+                <input id="site-search" name="q" type="text" class="form-control" placeholder="Введите название статьи" value="{{ search_query }}">
+                <button type="submit" class="btn btn-primary btn-sm">Найти</button>
+                {% if search_query %}
+                    <a href="{% url 'blog:article_list' %}" class="btn btn-outline-secondary btn-sm">Очистить</a>
+                {% endif %}
+            </div>
         </form>
     </div>
 
@@ -75,7 +81,11 @@
     </div>
     {% empty %}
         <div class="col-12">
-            <p class="text-muted">Статей пока нет.</p>
+            {% if search_query %}
+                <p class="text-muted">По запросу "{{ search_query }}" ничего не найдено.</p>
+            {% else %}
+                <p class="text-muted">Статей пока нет.</p>
+            {% endif %}
         </div>
     {% endfor %}
 </div>

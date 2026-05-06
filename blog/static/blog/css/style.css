@@ -680,6 +680,16 @@ textarea {
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
+.search-controls {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.search-controls .form-control {
+    flex: 1;
+}
+
 .search-ui-form .form-control:focus {
     border-color: #0d6efd;
     box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
@@ -799,5 +809,10 @@ textarea {
 
     .article-cover {
         height: 260px;
+    }
+
+    .search-controls {
+        flex-direction: column;
+        align-items: stretch;
     }
 }
