@@ -1,4 +1,5 @@
 {% extends "blog/base.html" %}
+{% load static %}
 {% block title %}Вход{% endblock %}
 
 {% block content %}
@@ -8,7 +9,10 @@
         <div class="card shadow border-0">
             <div class="card-body p-4">
 
-                <h3 class="text-center mb-4 fw-bold">Вход</h3>
+                <div class="auth-title text-center mb-4">
+                    <img src="{% static 'blog/icons/login.svg' %}" alt="Иконка входа" class="form-icon">
+                    <h3 class="fw-bold mb-0">Вход</h3>
+                </div>
 
                 <form method="post">
                     {% csrf_token %}

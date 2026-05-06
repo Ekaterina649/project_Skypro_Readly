@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+    {% load static %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Readly — платформа статей, подписки и полезных материалов по IT.">
     <title>{% block title %}Readly{% endblock %}</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'blog/css/style.css' %}">
 </head>
 <body>
 
@@ -15,34 +16,67 @@
             <a class="navbar-brand fw-bold" href="/">Readly</a>
             <div class="collapse navbar-collapse">
                 <ul class="navbar-nav ms-auto">
+                    {% with current_url=request.resolver_match.url_name %}
+                    <li class="nav-item">
+                        <a class="nav-link nav-icon-link {% if current_url == 'article_list' %}is-active{% endif %}" href="{% url 'blog:article_list' %}" title="Главная" aria-label="Главная">
+                            <img src="{% static 'blog/icons/home.svg' %}" alt="Главная" class="nav-icon">
+                            <span class="nav-label">Главная</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-icon-link {% if current_url == 'services' %}is-active{% endif %}" href="{% url 'blog:services' %}" title="Услуги и цены" aria-label="Услуги и цены">
+                            <img src="{% static 'blog/icons/services.svg' %}" alt="Услуги и цены" class="nav-icon">
+                            <span class="nav-label">Услуги и цены</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-icon-link {% if current_url == 'contacts' %}is-active{% endif %}" href="{% url 'blog:contacts' %}" title="Контакты" aria-label="Контакты">
+                            <img src="{% static 'blog/icons/feedback.svg' %}" alt="Контакты" class="nav-icon">
+                            <span class="nav-label">Контакты</span>
+                        </a>
+                    </li>
                     {% if user.is_authenticated %}
+                        <li class="nav-item">                          {# ← добавь #}
+                            <a class="nav-link nav-icon-link {% if current_url == 'profile' %}is-active{% endif %}" href="{% url 'users:profile' %}" title="Профиль" aria-label="Профиль">
+                                <img src="{% static 'blog/icons/register.svg' %}" alt="Профиль" class="nav-icon">
+                                <span class="nav-label">Профиль</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">                          {# ← добавь #}
+                            <a class="nav-link nav-icon-link {% if current_url == 'my_article_list' %}is-active{% endif %}" href="{% url 'blog:my_article_list' %}" title="Мои статьи" aria-label="Мои статьи">
+                                <img src="{% static 'blog/icons/articles.svg' %}" alt="Мои статьи" class="nav-icon">
+                                <span class="nav-label">Мои статьи</span>
+                            </a>
+                        </li>
                         <li class="nav-item">
                             <span class="nav-link text-light">
                                 {% if user.email %}{{ user.email }}{% else %}{{ user.phone_number }}{% endif %}
                             </span>
                         </li>
-                        <li class="nav-item">                          {# ← добавь #}
-                            <a class="nav-link" href="{% url 'users:profile' %}">Профиль</a>
-                        </li>
-                        <li class="nav-item">                          {# ← добавь #}
-                            <a class="nav-link" href="{% url 'blog:my_article_list' %}">Мои статьи</a>
-                        </li>
                         <li class="nav-item">
                             <form method="post" action="{% url 'users:logout' %}">
                                 {% csrf_token %}
-                                    <button type="submit" class="btn btn-outline-danger">
-                                        Выйти
-                                    </button>
+                                <button type="submit" class="btn btn-outline-danger nav-icon-link logout-btn" title="Выйти" aria-label="Выйти">
+                                    <img src="{% static 'blog/icons/logout.svg' %}" alt="Выйти" class="nav-icon">
+                                    <span class="nav-label">Выйти</span>
+                                </button>
                             </form>
                         </li>
                     {% else %}
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'users:login' %}">Войти</a>
+                            <a class="nav-link nav-icon-link {% if current_url == 'login' %}is-active{% endif %}" href="{% url 'users:login' %}" title="Войти" aria-label="Войти">
+                                <img src="{% static 'blog/icons/login.svg' %}" alt="Войти" class="nav-icon">
+                                <span class="nav-label">Войти</span>
+                            </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'users:register' %}">Регистрация</a>
+                            <a class="nav-link nav-icon-link {% if current_url == 'register' %}is-active{% endif %}" href="{% url 'users:register' %}" title="Регистрация" aria-label="Регистрация">
+                                <img src="{% static 'blog/icons/register.svg' %}" alt="Регистрация" class="nav-icon">
+                                <span class="nav-label">Регистрация</span>
+                            </a>
                         </li>
                     {% endif %}
+                    {% endwith %}
 
 
                 </ul>
@@ -66,7 +100,9 @@
         {% endblock %}
     </main>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <footer class="container py-4 mt-5 border-top text-center text-muted small">
+        Readly © 2026 — современная платформа статей и подписки
+    </footer>
+
 </body>
 </html>

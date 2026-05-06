@@ -1,0 +1,36 @@
+{% extends "blog/base.html" %}
+{% block title %}Услуги и цены — Readly{% endblock %}
+
+{% block content %}
+<section class="mb-5">
+    <h1 class="fw-bold mb-2">Услуги и цены</h1>
+    <p class="text-muted mb-4">Выберите формат доступа к контенту и дополнительные возможности платформы.</p>
+
+    <div class="services-grid">
+        <article class="service-card">
+            <h2 class="h5 mb-2">Базовая подписка</h2>
+            <p class="text-muted">Доступ ко всем бесплатным материалам и подборкам.</p>
+            <p class="service-price">0 ₽ / месяц</p>
+        </article>
+
+        <article class="service-card">
+            <h2 class="h5 mb-2">Премиум-подписка</h2>
+            <p class="text-muted">Полный доступ к платным статьям и эксклюзивным обзорам.</p>
+            <p class="service-price">990 ₽ / месяц</p>
+            <a href="{% url 'payments:checkout' %}" class="btn btn-primary mt-3">Оформить подписку</a>
+        </article>
+
+        <article class="service-card">
+            <h2 class="h5 mb-2">Пакет "Карьера"</h2>
+            <p class="text-muted">Подборка материалов для развития в IT и карьерного роста.</p>
+            <p class="service-price">1290 ₽ / месяц</p>
+        </article>
+
+        <article class="service-card">
+            <h2 class="h5 mb-2">Пакет "DevOps"</h2>
+            <p class="text-muted">Материалы по CI/CD, инфраструктуре и автоматизации.</p>
+            <p class="service-price">1490 ₽ / месяц</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

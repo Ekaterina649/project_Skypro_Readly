@@ -1,4 +1,5 @@
 {% extends "blog/base.html" %}
+{% load static %}
 {% block title %}Оформить подписку — Readly{% endblock %}
 
 {% block content %}
@@ -6,7 +7,10 @@
     <div class="col-lg-6">
         <div class="card shadow-sm">
             <div class="card-body text-center p-5">
-                <h2 class="fw-bold mb-3">Подписка Readly</h2>
+                <h2 class="fw-bold mb-3 checkout-title">
+                    <img src="{% static 'blog/icons/order.svg' %}" alt="Иконка заказа" class="form-icon">
+                    Подписка Readly
+                </h2>
                 <p class="text-muted mb-4">
                     Получите доступ ко всем платным статьям платформы
                 </p>

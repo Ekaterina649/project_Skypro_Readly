@@ -1,9 +1,3 @@
-<style>
-.article-content {
-    text-align: justify;
-}
-</style>
-
 {% extends "blog/base.html" %}
 {% block title %}{{ article.title }} — Readly{% endblock %}
 
@@ -50,18 +44,20 @@
 
         <!-- Превью картинка -->
         {% if article.preview_image %}
-            <img src="{{ article.preview_image.url }}" class="img-fluid rounded mb-4" alt="{{ article.title }}">
+            <div class="article-media mb-4">
+                <img src="{{ article.preview_image.url }}" class="article-cover rounded" alt="{{ article.title }}">
+            </div>
         {% endif %}
 
         <!-- Контент -->
         {% if has_access %}
             <!-- Полный текст — для подписчиков и бесплатных статей -->
-            <div class="article-content">
+            <div class="article-content article-content-width">
                 {{ article.full_text|linebreaks }}
             </div>
         {% else %}
             <!-- Превью — для незарегистрированных или без подписки -->
-            <div class="article-content text-muted">
+            <div class="article-content article-content-width text-muted">
                 {{ article.preview_text|linebreaks }}
             </div>
 
